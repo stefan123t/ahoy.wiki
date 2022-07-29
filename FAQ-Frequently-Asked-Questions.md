@@ -160,6 +160,9 @@ Registern angegeben, hängt das eventuell miteinander zusammen ?
 The following registers provide a microinverter data register list, 
 which can be read-only with the function code `0x03`
 
+<details><summary>Table Microinverter Data Register List</summary>
+<p>
+
 | Registers | Name             | Decimal | Units | Remark |
 | --------- | ---------------- | ------- | ----- | ------------------------------------------------------------ |
 | 0x1000    | Data Type        | /       | /     | Default, 0x3C                                                |
@@ -204,12 +207,17 @@ which can be read-only with the function code `0x03`
 | 0x1027    | Reserved         | /       | /     |                                                              |
 | 0x1028    | Data Type        | /       | /     | Default, 0x3C                                                |
 | 0x1029    |                  | /       | /     |                                                              |
+</p>
+</details>
 
 Die Daten können offenbar mit dem entsprechenden `0x03` Kommando 
 angefordert werden und aus der entsprechenden `0x03` Antwort entnommen 
 werden:
 
 4.2.3 Read Device Data
+
+<details><summary>Tables Read Device Data</summary>
+<p>
 
 * Command sending format
 
@@ -241,6 +249,8 @@ werden:
 | Function Code   | 1      | 0x83  |               |
 | Wrong Data Code | 1      | 0x01  |               |
 | CRC             | 2      |       | CRC16         |
+</p>
+</details>
 
 [1] 
 https://www.mikrocontroller.net/attachment/552319/Technical-Note-Modbus-implementation-using-3Gen-DTU-Pro-V1.2.pdf
@@ -388,6 +398,9 @@ https://github.com/grindylow/ahoy/pull/107
 
 * State Machine
 
+<details><summary>List State Machine Resources</summary>
+<p>
+
   EMBED WITH ELLIOT: PRACTICAL STATE MACHINES
   https://hackaday.com/2015/09/04/embed-with-elliot-practical-state-machines/
 
@@ -418,6 +431,8 @@ https://github.com/grindylow/ahoy/pull/107
 
   Artikel über Finite State Machines
   https://www.mikrocontroller.net/topic/248837
+</p>
+</details>
 
 ------------------------------------------------------------------------------------------
 
@@ -930,6 +945,9 @@ AlarmCode ist das LowByte von W1
 
 6.1 Fehlerbehebungsliste
 
+<details><summary>Table Fehlerbehebungsliste</summary>
+<p>
+
 | Alarm Code | Alarmbezeichnung       | Vorschlag |
 | ---------- | ---------------------- | -------------------------------------------------------------------------------- |
 | 121        | Übertemperaturschutz.  | 1. Überprüfen Sie am Standort der Mikroumwechselrichterinstallation die Belüftung und Umgebungstemperatur. |
@@ -993,6 +1011,8 @@ AlarmCode ist das LowByte von W1
 |            |                        | 2. Wenn der Alarm häufig auftritt und nicht behoben werden kann, kontaktieren Sie Ihren Händler oder die technische Unterstützung von Hoymiles. |
 | 308        | Hardwarefehlercode 308 | 1. Wenn der Alarm ohne besonderen Anlass auftritt, der Mikrowechselrichter jedoch normal arbeitet, wird kein besonderer Eingriff benötigt. |
 |            |                        | 2. Wenn der Alarm häufig auftritt und nicht behoben werden kann, kontaktieren Sie Ihren Händler oder die technische Unterstützung von Hoymiles. |
+</p>
+</details>
 
 I have found alarm_codes 121..314 in the HM-1600 documentation you mentioned on the forum:
 Chapter 6. Troubleshooting, 6.1 Troubleshooting List
