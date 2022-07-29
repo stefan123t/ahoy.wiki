@@ -15,6 +15,7 @@
     - [Was sind SunSpec und Victron](#was-sind-sunspec-und-victron)
     - [Was ist DRM](#was-ist-drm)
     - [Was ist AntiReflux](#was-ist-antireflux)
+    - [Welche Modbus Register unterstützt die DTU-Pro](#welche-modbus-register-unterstützt-die-dtu-pro)
     - [Was ist MQTT](#was-ist-mqtt)
     - [Welche MQTT Broker / Home Automation Systeme verwendet ihr](#welche-mqtt-broker--home-automation-systeme-verwendet-ihr)
   - [Hardware](#hardware)
@@ -37,7 +38,8 @@
     - [Wieviele Wechselrichter unterstützt die Software](#wieviele-wechselrichter-unterstützt-die-software)
     - [Warum antwortet der Wechselrichter nicht](#warum-antwortet-der-wechselrichter-nicht)
   - [Protokoll](#protokoll)
-    - [Welche Kanäle werden für Senden / Empfangen verwendet, was ist Channel Hopping ?](#welche-kanäle-werden-für-senden--empfangen-verwendet-was-ist-channel-hopping-)
+    - [Welche Kanäle werden für Senden / Empfangen verwendet](#welche-kanäle-werden-für-senden--empfangen-verwendet)
+    - [Was ist Channel Hopping](#was-ist-channel-hopping)
     - [Wie sehen Kommandos oder gesendete / empfangene Frames aus](#wie-sehen-kommandos-oder-gesendete--empfangene-frames-aus)
     - [Was ist eine SingleFrameID / sind MultiFrameIDs](#was-ist-eine-singleframeid--sind-multiframeids)
     - [Welche Prüfsummen (CRC = Cyclic Redundancy Check) gibt es und über welchen Teil der Nachrichten werden sie gebildet](#welche-prüfsummen-crc--cyclic-redundancy-check-gibt-es-und-über-welchen-teil-der-nachrichten-werden-sie-gebildet)
@@ -146,6 +148,103 @@ DRM ist ein Hardwareport, der für Australien entwickelt ist, da musst mit Wider
 [DRM Modes](faq/DRM-status.png)
 
 ### Was ist AntiReflux
+
+
+### Welche Modbus Register unterstützt die DTU-Pro
+
+In der Dokumentation zum ModBus Protokoll [1] wird folgende Liste von 
+Registern angegeben, hängt das eventuell miteinander zusammen ?
+
+4.3.2 Microinverter Data Register List
+
+The following registers provide a microinverter data register list, 
+which can be read-only with the function code `0x03`
+
+| Registers | Name             | Decimal | Units | Remark |
+| --------- | ---------------- | ------- | ----- | ------------------------------------------------------------ |
+| 0x1000    | Data Type        | /       | /     | Default, 0x3C                                                |
+| 0x1001    | Microinverter SN | /       | /     | 12-digit decimal number Big-Endian For example, 116151200012 |
+| 0x1002    | Microinverter SN | /       | /     | 12-digit decimal number Big-Endian For example, 116151200012 |
+| 0x1003    | Microinverter SN | /       | /     | 12-digit decimal number Big-Endian For example, 116151200012 |
+| 0x1004    | Microinverter SN | /       | /     | 12-digit decimal number Big-Endian For example, 116151200012 |
+| 0x1005    | Microinverter SN | /       | /     | 12-digit decimal number Big-Endian For example, 116151200012 |
+| 0x1006    | Microinverter SN | /       | /     | 12-digit decimal number Big-Endian For example, 116151200012 |
+| 0x1007    | Port Number      | /       | /     |                                                              |
+| 0x1008    | PV Voltage       | 1       | V     |                                                              |
+| 0x1009    | PV Voltage       | 1       | V     |                                                              |
+| 0x100A    | PV Current       | 1/2     | A     | 1 for MI Series, 2 for HM Series                             |
+| 0x100B    | PV Current       | 1/2     | A     | 1 for MI Series, 2 for HM Series                             |
+| 0x100C    | Grid Voltage     | 1       | V     |                                                              |
+| 0x100D    | Grid Voltage     | 1       | V     |                                                              |
+| 0x100E    | Grid frequency   | 2       | Hz    |                                                              |
+| 0x100F    | Grid frequency   | 2       | Hz    |                                                              |
+| 0x1010    | PV Power         | 1       | W     |                                                              |
+| 0x1011    | PV Power         | 1       | W     |                                                              |
+| 0x1012    | Today Production | /       | Wh    |                                                              |
+| 0x1013    | Today Production | /       | Wh    |                                                              |
+| 0x1014    | Total Production | /       | Wh    |                                                              |
+| 0x1015    | Total Production | /       | Wh    |                                                              |
+| 0x1016    | Total Production | /       | Wh    |                                                              |
+| 0x1017    | Total Production | /       | Wh    |                                                              |
+| 0x1018    | Temperature      | 1       | °C    | Microinverter internal temperature                           |
+| 0x1019    | Temperature      | 1       | °C    | Microinverter internal temperature                           |
+| 0x101A    | Operating Status | /       | /     |                                                              |
+| 0x101B    | Operating Status | /       | /     |                                                              |
+| 0x101C    | Alarm Code       | /       | /     |                                                              |
+| 0x101D    | Alarm Code       | /       | /     |                                                              |
+| 0x101E    | Alarm Count      | /       | /     |                                                              |
+| 0x101F    | Alarm Count      | /       | /     |                                                              |
+| 0x1020    | Link Status      | /       | /     | Communication status with DTU                                |
+| 0x1021    | /                | /       | /     | Fixed, 0x07                                                  |
+| 0x1022    | Reserved         | /       | /     |                                                              |
+| 0x1023    | Reserved         | /       | /     |                                                              |
+| 0x1024    | Reserved         | /       | /     |                                                              |
+| 0x1025    | Reserved         | /       | /     |                                                              |
+| 0x1026    | Reserved         | /       | /     |                                                              |
+| 0x1027    | Reserved         | /       | /     |                                                              |
+| 0x1028    | Data Type        | /       | /     | Default, 0x3C                                                |
+| 0x1029    |                  | /       | /     |                                                              |
+
+Die Daten können offenbar mit dem entsprechenden `0x03` Kommando 
+angefordert werden und aus der entsprechenden `0x03` Antwort entnommen 
+werden:
+
+4.2.3 Read Device Data
+
+* Command sending format
+
+| Name             | Length | Value | Remark        |
+| ---------------- | ------ | ----- | ------------- |
+| Address          | 1      |       | RS485 Address |
+| Function Code    | 1      | 0x03  |               |
+| Register Address | 2      |       | Big-Endian    |
+| Register Count   | 2      |       | Big-Endian    |
+| CRC              | 2      |       | CRC16         |
+
+* Command response format (if success)
+
+| Name            | Length | Value | Remark        |
+| --------------- | ------ | ----- | ------------- |
+| Address         | 1      |       | RS485 Address |
+| Function Code   | 1      | 0x03  |               |
+| Data Length     | 2      |       |               |
+| Data 1          | 2      |       | Big-Endian    |
+| Data 2          | 2      |       | Big-Endian    |
+| ......          |        |       |               |
+| CRC             | 2      |       | CRC16         |
+
+* Command response format (if failed)
+
+| Name            | Length | Value | Remark        |
+| --------------- | ------ | ----- | ------------- |
+| Address         | 1      |       | RS485 Address |
+| Function Code   | 1      | 0x83  |               |
+| Wrong Data Code | 1      | 0x01  |               |
+| CRC             | 2      |       | CRC16         |
+
+[1] 
+https://www.mikrocontroller.net/attachment/552319/Technical-Note-Modbus-implementation-using-3Gen-DTU-Pro-V1.2.pdf
+
 
 
 ### Was ist MQTT
@@ -350,7 +449,7 @@ Antwortet der HM-.... auch ohne angeschlossene PV Module bzw. Nachts ?
 
 
 
-### Welche Kanäle werden für Senden / Empfangen verwendet, was ist Channel Hopping ?
+### Welche Kanäle werden für Senden / Empfangen verwendet
 
 Soviel ich weiß haben die nrf24l01 nur bis zu 126 Kanäle.
 
@@ -364,9 +463,49 @@ Soviel ich weiß haben die nrf24l01 nur bis zu 126 Kanäle.
 * Empfangen
   - Kanal 2.403, 2.423, 2.440, 2.461, 2.475 GHz
 
+### Was ist Channel Hopping
+
 * Channel Hopping
   - Empfangen, auf allen Kanälen 
   - Senden, meist auf Kanal 2,403 GHz
+
+ich wurde gerade hierauf verwiesen:
+https://infocenter.nordicsemi.com/index.jsp?topic=%2Fcom.nordic.infocenter.sdk51.v9.0.0%2Fgzll_02_user_guide.html&cp=4_1_0_5_0
+
+Kann es sein das dieses Gazell unser Channel hopping ist?
+Auch wenn sich oben genannte Doku auf einen nRF52833 bezieht steht bei 
+den Features: Backward compatible with legacy nRF24L Series Gazell.
+
+hier scheint wohl so eine Implementierung des gzll Protokolls zu sein
+https://github.com/wangdong/cpod/blob/master/lib/nrf24/gazell/common/gzll.c
+Leider kann das wohl die nRF24 lib nicht.
+
+Das Kommunikationsschema von Gazell sieht aber IMHO anders aus. Das ist 
+Device-getriggert und der Host lauscht erstmal nur und antwortet auf 
+Anfragen der Devices.
+
+Insofern müssten die HMs von sich aus auf einem Anker-Kanal "ungefragt" 
+vor sich hin senden.
+Das tun sie aber nach aktuellem Kenntnisstand nicht, sondern antworten 
+auf Anfragen des Hosts. Das Kommunikationsschema stellt sich für mich 
+eher "klassisch" dar, also Anfrage Host->Device, dann Antwort 
+Device->Host.
+Die max. Anzahl der für die DTUs spezifizierten "Solarmodule" ist mit 99 
+auch deutlich höher, als die für Gazell maximal spezifizierten 8 
+Teilnehmer.
+
+zu den genutzten Frequenzen.
+Bei meinem HM-600 ist es immer so:
+Wenn ich ein 80 Telegramm sende auf 2403, dann antwortet der WR mit den 
+Antworten 01,02,83  auf den möglichen Frequenzen 2423,2440,2461 MHz.
+also bei TX 2403, Antworten auf 2423,2440,2461
+     bei TX 2423, Antworten auf 2403,2440,2475
+     bei TX 2440, Antworten auf 2403,2423,2475
+     bei TX 2461, Antworten auf 2403,2423,2475
+     bei TX 2475, Antworten auf 2403,2423,2440
+Wenn man die möglichen Frequenzen scannt nach dem Senden, dann empfängt 
+man alle Antworten. Andere Antworten als 01,02,83 habe ich bisher nie 
+empfangen.
 
 
 ### Wie sehen Kommandos oder gesendete / empfangene Frames aus
@@ -739,16 +878,216 @@ Danach wird dann anhand des `CurRecSendPackageDataType` die entsprechende Antwor
 Routine `UsartNrf3_Process_DevInform_Alarm()` wird verwendet um die o.a. Alarm Payload zu dekodieren.
 Es werden immer in 12 byte zusammengefaßt, wobei die ersten beiden die Alarm Version number darstellen:
 
+Fehlermeldungen in [HM-600 HM-800 Bedienungsanleitung](https://www.alpha-solar.info/media/Dokumente/Wechselrichter/Hoymiles%20HM/Deutsch/Bedienungsanleitungen/HM-600%20%20HM-800%20Bedienungsanleitung.pdf)
+
+Alarmcode 129 deckt sich u.A. auch mit der Fehlertabelle in der 
+Bedienungsanleitung vom HM-600. "Softwarefehlercode 129". Zufall?
+Dann könnte der WR ja prinziepiell auch die anderen Alarmcodes senden. 
+Dafür bräuchte es aber eine Art Session zwischen der DTU und dem WR. 
+Weil ich habe noch keine unbekannten Pakete rein purzeln sehen, wenn ich 
+z.B. das Netz abtrenne. Das müsste dann laut Anleitung 0x93/147 oder 
+0x94/148 sein
+
+So wie ich es verstehe, ergibt sich z.B. bei mir folgender zerlegter Block (Hand bearbeitet):
+
+```text
+W1   W2   W3   W4   W5   W6
+B1 2  3 4  5 6  7 8 9 10 11 12
+0001                             Hex    Dez
+8001 0006 1698 1698 0000 0000 ; 1698 > 5784 /60 = 96 /60=1:36:xx ;          0x1698 = 02:36:24
+8002 0007 4F16 4F16 FFFF FFDF ; 4F16 > 20246/60 = 337/60=5:37:xx ;          0x4F16 = 06:37:26
+8002 0008 5CC9 5CC9 FFFF F261 ; 5CC9 > 23753/60 = 395/60=6:35:xx ; F2=242 ; 0x5CC9 = 07:35:53
+8002 0009 5D0E 5D0E FFFF FFA7 ; 5D0E > 23822/60 = 397/60=6:37:xx ;          0x5D0E = 07:37:02
+8002 000A 641D 641D FFFF F8F1 ; 641D > 25629/60 = 427/60=7:07:xx ; F8=248 ; 0x641D = 08:07:09
+8002 000B 64DE 64DE FFFF FF3F ; 64DE > 25822/60 = 430/60=7:10:xx ;          0x64DE = 08:10:22
+8002 000C 657D 657D FFFF FF61 ; 657D > 25981/60 = 433/60=7:13:xx ;          0x657D = 08:13:01
+8002 000D 6679 6679 FFFF FF18 ; 6679 > 26233/60 = 437/60=7:17:xx ;          0x6679 = 08:17:13
+8002 000E 754A 754A FFFF F12F ; 754A > 30026/60 = 500/60=8:00:xx ; F1=241 ; 0x754A = 09:20:26
+34E7
+```
+
+a) Nur was sollen mir die Worte W1 bis W6 sagen ?
+Ich habe gegen 12:41 Uhr mit der Aufzeichnung begonnen.
+Der WR arbeitet aber schon sehr viel früher.
+Also "Uptime" in der Zeile 8001 mit 1:36:xx kann nicht sein.
+
+Es ist die Uhrzeit zu der das Event / der Alarm aufgetreten ist.
+Hier sind alle Zeiten am selben Tag mit AM angegeben.
+
+W1 = WCode
+     Bit 14 und Bit 15 ergeben den RunCode[0] und RunCode[1]
+     Bit 12 und Bit 13 ergeben AM und PM für AlarmStartTime und AlarmEndTime
+W2 = WNum/WarnSerNub
+W3 = AlarmStartTime
+W4 = AlarmEndTime
+W5 = AlarmData1
+W6 = AlarmData2
+
+b) Welches Wort/Byte (W1 bis W6/B1 bis B12) soll Bitte der Alarmcode 
+sein?
+
+AlarmCode ist das LowByte von W1
+
+6.1 Fehlerbehebungsliste
+
+| Alarm Code | Alarmbezeichnung       | Vorschlag |
+| ---------- | ---------------------- | -------------------------------------------------------------------------------- |
+| 121        | Übertemperaturschutz.  | 1. Überprüfen Sie am Standort der Mikroumwechselrichterinstallation die Belüftung und Umgebungstemperatur. |
+|            |                        | 2. Bei schlechter Belüftung oder Überschreitung der Temperaturgrenzwerte, verbessern Sie die Belüftung und Wärmeableitung. |
+|            |                        | 3. Wenn sowohl die Belüftung als auch die Umgebungstemperatur den Vorgaben entsprechen, kontaktieren Sie bitte Ihren Händler oder die technische Unterstützung von Hoymiles. |
+| 125        | Parameterfehler der Netzkonfiguration | 1. Überprüfen Sie, ob die Netzkonfigurationsparameter korrekt sind und aktualisieren Sie sie erneut. |
+|            |                        | 2. Wenn weiterhin ein Fehler vorliegt, kontaktieren Sie Ihren Händler oder die technische Unterstützung von Hoymiles. |
+| 126        | Softwarefehlercode 126 | 1. Wenn der Alarm ohne besonderen Anlass auftritt, der Mikrowechselrichter jedoch normal arbeitet, wird kein besonderer Eingriff benötigt. |
+|            |                        | 2. Wenn der Alarm häufig auftritt und nicht behoben werden kann, kontaktieren Sie Ihren Händler oder die technische Unterstützung von Hoymiles. |
+| 127        | Firmwarefehler         | 1. Überprüfen Sie, ob die Firmware korrekt ist und aktualisieren Sie diese erneut. |
+|            |                        | 2. Überprüfen Sie die Kommunikation zwischen DTU und dem Überwachungssystem von Hoymiles sowie die Kommunikation zwischen DTU und Mikrowechselrichter. |
+|            |                        | 3. Wenn weiterhin ein Fehler vorliegt, kontaktieren Sie Ihren Händler oder die technische Unterstützung von Hoymiles. |
+| 128        | Softwarefehlercode 128 | 1. Wenn der Alarm ohne besonderen Anlass auftritt, der Mikrowechselrichter jedoch normal arbeitet, wird kein besonderer Eingriff benötigt. |
+|            |                        | 2. Wenn der Alarm häufig auftritt und nicht behoben werden kann, kontaktieren Sie Ihren Händler oder die technische Unterstützung von Hoymiles. |
+| 129        | Softwarefehlercode 129 | 1. Wenn der Alarm ohne besonderen Anlass auftritt, der Mikrowechselrichter jedoch normal arbeitet, wird kein besonderer Eingriff benötigt. |
+|            |                        | 2. Wenn der Alarm häufig auftritt und nicht behoben werden kann, kontaktieren Sie Ihren Händler oder die technische Unterstützung von Hoymiles. |
+| 130        | Offline                | 1. Bitte stellen Sie sicher, dass der Mikroumwechselrichter normal arbeitet. |
+|            |                        | 2. Überprüfen Sie den Kommunikationszustand zwischen der DTU und demMonitoringsystem von Hoymiles, sowie die Kommunikation zwischen DTU und Mikrowechselrichter. Wenn die Kommunikation schlecht ist, versuchen Sie Verbesserungen anhand der weiter oben genannten Punkte zu erreichen. |
+|            |                        | 3. Wenn der Alarm häufig auftritt und nicht behoben werden kann, kontaktieren Sie Ihren Händler oder die technische Unterstützung von Hoymiles. |
+| 141        | Netzüberspannung       | 1. Wenn der Alarm ohne besonderen Anlass auftritt, kann die Netzspannung vorübergehend zu hoch sein. Der Mikroumwechselrichter verbindet sich automatisch wieder mit dem Netz, sobald sich die Netzspannung normalisiert hat. |
+|            |                        | 2. Wenn der Alarm häufig auftritt, überprüfen Sie, ob die Netzspannung am Anschlusspunkt innerhalb der erlaubten Grenzen liegt. Wenn nicht, kontaktieren Sie den örtlichen Netzbetreiber, oder adaptieren Sie mit Zustimmung des örtlichen Netzbetreibers die Grenzwerte über das Monitoringsystem von Hoymiles. |
+| 142        | 10 Minuten-Mittelwert  |  1. Wenn der Alarm ohne besonderen Anlass auftritt, kann die Netzspannung vorübergehend zu hoch sein. Der Mikroumwechselrichter verbindet sich automatisch wieder mit dem Netz, sobald sich die Netzspannung normalisiert hat. |
+|            | Netzüberspannung       | 2. Wenn der Alarm häufig auftritt, überprüfen Sie, ob die Netzspannung am Anschlusspunkt innerhalb der erlaubten Grenzen liegt. Wenn nicht, kontaktieren Sie den örtlichen Netzbetreiber, oder adaptieren Sie mit Zustimmung des örtlichen Netzbetreibers die Grenzwerte über das Monitoringsystem von Hoymiles. |
+| 143        | Netzunterspannung      | 1. Wenn der Alarm ohne besonderen Anlass auftritt, kann die Netzspannung vorübergehend zu niedrig sein. Der Mikroumwechselrichter verbindet sich automatisch wieder mit dem Netz, sobald sich die Netzspannung normalisiert hat. |
+|            |                        | 2. Wenn der Alarm häufig auftritt, überprüfen Sie, ob die Netzspannung am Anschlusspunkt innerhalb der erlaubten Grenzen liegt. Wenn nicht, kontaktieren Sie den örtlichen Netzbetreiber, oder adaptieren Sie mit Zustimmung des örtlichen Netzbetreibers die Grenzwerte über das Monitoringsystem von Hoymiles. |
+|            |                        | 3. Wenn der Fehler weiterhin auftritt, überprüfen Sie den Sicherungsautomat oder die AC-Verdrahtung. |
+| 144        | Netzüberfrequenz       | 1. Wenn der Alarm ohne besonderen Anlass auftritt, kann die Netzfrequenz vorübergehend zu hoch sein. Der Mikroumwechselrichter verbindet sich automatisch wieder mit dem Netz, sobald sich die Netzfrequenz normalisiert hat. |
+|            |                        | 2. Wenn der Alarm häufig auftritt, überprüfen Sie, ob die Netzfrequenz am Anschlusspunkt innerhalb der erlaubten Grenzen liegt. Wenn nicht, kontaktieren Sie den örtlichen Netzbetreiber, oder adaptieren Sie mit Zustimmung des örtlichen Netzbetreibers die Grenzwerte über das Monitoringsystem von Hoymiles. |
+| 145        | Netzunterfrequenz      | 1. Wenn der Alarm ohne besonderen Anlass auftritt, kann die Netzfrequenz vorübergehend zu niedrig sein. Der Mikroumwechselrichter verbindet sich automatisch wieder mit dem Netz, sobald sich die Netzfrequenz normalisiert hat. |
+|            |                        | 2. Wenn der Alarm häufig auftritt, überprüfen Sie, ob die Netzfrequenz am Anschlusspunkt innerhalb der erlaubten Grenzen liegt. Wenn nicht, kontaktieren Sie den örtlichen Netzbetreiber, oder adaptieren Sie mit Zustimmung des örtlichen Netzbetreibers die Grenzwerte über das Monitoringsystem von Hoymiles. |
+| 146        | Schnelle Wechselrate der Netzfrequenz | 1. Wenn der Alarm ohne besonderen Anlass auftritt, kann die sich Netzfrequenz vorübergehendzu häufig/schnell ändern. Der Mikroumwechselrichter verbindet sich automatisch wieder mit dem Netz, sobald sich die Netzfrequenz normalisiert hat. |
+|            |                        | 2. Wenn der Alarm häufig auftritt, überprüfen Sie, ob die Netzfrequenz am Anschlusspunkt innerhalb der erlaubten Grenzen liegt. Wenn nicht, kontaktieren Sie den örtlichen Netzbetreiber, oder adaptieren Sie mit Zustimmung des örtlichen Netzbetreibers die Grenzwerte (Netzfrequenzwechselrate) über das Monitoringsystem von Hoymiles. |
+| 147        | Stromnetzausfall       | Bitte überprüfen Sie, ob ein Netzstromausfall vorliegt. |
+| 148        | Netzabtrennung         | Bitte überprüfen Sie, ob der Sicherungsautomat und die AC-Verdrahtung in Ordnung sind. |
+| 149        | Inselbetrieb festgestellt | 1. Wenn der Alarm ohne besonderen Anlass auftritt, kann dies an untypischen Netzverhältnissen liegen. Der Mikroumwechselrichter verbindet sich automatisch wieder mit dem Netz, sobald sich der Netzzustand normalisiert hat. |
+|            |                        | 2. Wenn der Alarm häufig an allen Mikrowechselrichter Ihrer Anlage auftritt, kontaktieren Sie den örtlichen Netzbetreiber, um zu überprüfen, ob ein Inselbetrieb vorliegt. |
+|            |                        | 3. Wenn der Alarm weiterhin besteht, kontaktieren Sie Ihren Händler oder die technische Unterstützung von Hoymiles. |
+| 205        | Überspannung am DC-Eingangsport 1 | 1. Bitte stellen Sie sicher, dass die Leerlaufspannung des PV-Moduls geringer oder gleich der maximal erlaubten Eingangsspannung ist. |
+|            |                        | 2. Wenn die Leerlaufspannung des PV-Moduls innerhalb des normalen Bereichs liegt, kontaktieren Sie Ihren Händler oder die technische Unterstützung von Hoymiles. |
+| 206        | Überspannung am DC-Eingangsport 2 | 1. Bitte stellen Sie sicher, dass die Leerlaufspannung des PV-Moduls geringer oder gleich der maximal erlaubten Eingangsspannung ist. |
+|            |                        | 2. Wenn die Leerlaufspannung des PV-Moduls innerhalb des normalen Bereichs liegt, kontaktieren Sie Ihren Händler oder die technische Unterstützung von Hoymiles. |
+| 207        | Unterspannung am DC-Eingangsport 1 | 1. Bitte stellen Sie sicher, dass die Leerlaufspannung des PV-Moduls höher oder gleich der minimalen Eingangsspannung ist. |
+|            |                        | 2. Wenn die Leerlaufspannung des PV-Moduls innerhalb des normalen Bereichs liegt, kontaktieren Sie Ihren Händler oder die technische Unterstützung von Hoymiles. |
+| 208        | Unterspannung am DC-Eingangsport 2 | 1. Bitte stellen Sie sicher, dass die Leerlaufspannung des PV-Moduls höher oder gleich der minimalen Eingangsspannung ist. |
+|            |                        | 2. Wenn die Leerlaufspannung des PV-Moduls innerhalb des normalen Bereichs liegt, kontaktieren Sie Ihren Händler oder die technische Unterstützung von Hoymiles. |
+| 209        | Fehler beim DC-Eingang 1 | 1. Bitte prüfen Sie, ob das PV-Modul an den Wechselrichter angeschlossen ist. Wenn das PV-Modul angeschlossen ist, überprüfen Sie bitte die DC-Kabelverbindungen zwischen Anschluss und PV-Modul. |
+| 210        | Fehler beim DC-Eingang 2 | 1. Bitte prüfen Sie, ob das PV-Modul an den Wechselrichter angeschlossen ist. Wenn das PV-Modul angeschlossen ist, überprüfen Sie bitte die DC-Kabelverbindungen zwischen Anschluss und PV-Modul. |
+| 301        | Hardwarefehlercode 301 | 1. Wenn der Alarm ausversehen auftritt, der Mikrowechselrichter jedoch normal arbeitet, wird kein besonderer Eingriff benötigt. |
+|            |                        | 2. Wenn der Alarm häufig auftritt und nicht behoben werden kann, kontaktieren Sie Ihren Händler oder die technische Unterstützung von Hoymiles. |
+| 302        | Hardwarefehlercode 302 | 1. Wenn der Alarm ohne besonderen Anlass auftritt, der Mikrowechselrichter jedoch normal arbeitet, wird kein besonderer Eingriff benötigt. |
+|            |                        | 2. Wenn der Alarm häufig auftritt und nicht behoben werden kann, kontaktieren Sie Ihren Händler oder die technische Unterstützung von Hoymiles. |
+| 303        | Hardwarefehlercode 303 | 1. Wenn der Alarm ohne besonderen Anlass auftritt, der Mikrowechselrichter jedoch normal arbeitet, wird kein besonderer Eingriff benötigt. |
+|            |                        | 2. Wenn der Alarm häufig auftritt und nicht behoben werden kann, kontaktieren Sie Ihren Händler oder die technische Unterstützung von Hoymiles. |
+| 304        | Hardwarefehlercode 304 | 1. Wenn der Alarm ohne besonderen Anlass auftritt, der Mikrowechselrichter jedoch normal arbeitet, wird kein besonderer Eingriff benötigt. |
+|            |                        | 2. Wenn der Alarm häufig auftritt und nicht behoben werden kann, kontaktieren Sie Ihren Händler oder die technische Unterstützung von Hoymiles. |
+| 305        | Hardwarefehlercode 305 | 1. Wenn der Alarm ohne besonderen Anlass auftritt, der Mikrowechselrichter jedoch normal arbeitet, wird kein besonderer Eingriff benötigt. |
+|            |                        | 2. Wenn der Alarm häufig auftritt und nicht behoben werden kann, kontaktieren Sie Ihren Händler oder die technische Unterstützung von Hoymiles. |
+| 306        | Hardwarefehlercode 306 | 1. Wenn der Alarm ohne besonderen Anlass auftritt, der Mikrowechselrichter jedoch normal arbeitet, wird kein besonderer Eingriff benötigt. |
+|            |                        | 2. Wenn der Alarm häufig auftritt und nicht behoben werden kann, kontaktieren Sie Ihren Händler oder die technische Unterstützung von Hoymiles. |
+| 307        | Hardwarefehlercode 307 | 1. Wenn der Alarm ohne besonderen Anlass auftritt, der Mikrowechselrichter jedoch normal arbeitet, wird kein besonderer Eingriff benötigt. |
+|            |                        | 2. Wenn der Alarm häufig auftritt und nicht behoben werden kann, kontaktieren Sie Ihren Händler oder die technische Unterstützung von Hoymiles. |
+| 308        | Hardwarefehlercode 308 | 1. Wenn der Alarm ohne besonderen Anlass auftritt, der Mikrowechselrichter jedoch normal arbeitet, wird kein besonderer Eingriff benötigt. |
+|            |                        | 2. Wenn der Alarm häufig auftritt und nicht behoben werden kann, kontaktieren Sie Ihren Händler oder die technische Unterstützung von Hoymiles. |
+
+I have found alarm_codes 121..314 in the HM-1600 documentation you mentioned on the forum:
+Chapter 6. Troubleshooting, 6.1 Troubleshooting List
+
+However I could not find the alarm_codes 5041..5200, these are probably elaborate guesses based on first hand experience / results ?
+Or is 0x50XY another prefix like the 0x8Y we have seen with the paket numbering maybe for some "channels" / MPPT ports ?
+
+Found it under MI-600, MI-700 and MI-800 manual
+
+6.1 Troubleshooting List (SN: 1042xxxxxxxx)
+  Error Codes: 121 - 308
+
+6.2 Troubleshooting List (SN: 1040xxxxxxxx, 1041xxxxxxxx)
+  Error Codes: 130 (Offline), 5041 - 9000 *sic*
+
+So the error codes are Device Dependent, but there seem to be little / no differences in the overlapping codes.
+
+The codes above 1000 can be found in the MI-Series user manuals. Just google a bit. There are lots of different models out there. Compare all user manuals and you will find, all seem to have the same codes. Depending on their hardware layout of course, but the codes don't seem to overlap a single time. If you merge all that information in a single table you likely end up with a similar result. Is this list complete? I don't think so. Especially because I could not find any hint on codes 1 and 2. They where just guessed, based on real observation.
+
+Gerade das hier gefunden zur Analyse von WR/DTU Fehlern https://www.hoymiles.com/wp-content/uploads/2021/07/Failure-process-for-common-fault.pdf
+
+
+```c
+            // MI Error Codes
+            5041: 'Error code-04 Port 1', // 0x13B1
+            5042: 'Error code-04 Port 2', // 0x13B2
+            5043: 'Error code-04 Port 3', // 0x13B3
+            5044: 'Error code-04 Port 4', // 0x13B4
+            5051: 'PV Input 1 Overvoltage/Undervoltage', // 0x13BB
+            5052: 'PV Input 2 Overvoltage/Undervoltage', // 0x13BC
+            5053: 'PV Input 3 Overvoltage/Undervoltage', // 0x13BD
+            5054: 'PV Input 4 Overvoltage/Undervoltage', // 0x13BE
+            5060: 'Abnormal bias', // 0x13C4
+            5070: 'Over temperature protection', // 0x13CE
+            5080: 'Grid Overvoltage/Undervoltage', // 0x13D8
+            5090: 'Grid Overfrequency/Underfrequency', // 0x13E2
+            5100: 'Island detected', // 0x13EC
+            5120: 'EEPROM reading and writing error', // 0x1400
+            5150: '10 min value grid overvoltage', // 0x141E
+            5200: 'Firmware error', // 0x1450
+            8310: 'Shut down', // 0x2076
+            9000: 'Microinverter is suspected of being stolen' // 0x2328
+```
+
+I especially like 9000: 'Microinverter is suspected of being stolen' :rofl:
+
+```text
+00 01 
+80 01 00 06 30 62 30 62 00 00 00 00 // 0x80 = AM,AM, 0x3062 = 04:26:26
+00 d4 00 07 30 6a 00 00 00 00 00 00 // 0x00 = AM,AM, 0x306A = 04:26:34, 0xD4 = 212 Port 4 no input
+b0 02 00 48 4c f7 4c f7 00 00 00 05 // 0xB0 = PM,PM, 0x4CF7 = 06:28:23 + 12:00:00 = 18:28:23
+b0 02 00 49 55 da 55 da ff ff ff fb // 0xB0 = PM,PM, 0x55DA = 07:06:18 + 12:00:00 = 19:06:18
+b0 02 00 4a 55 ed 55 ed 00 00 00 05 // 0xB0 = PM,PM, 0x55ED = 07:06:37 + 12:00:00 = 19:06:37
+b0 02 00 4b 56 72 56 72 ff ff ff fb // 0xB0 = PM,PM, 0x5672 = 07:08:50 + 12:00:00 = 19:08:50
+b0 02 00 4c 56 72 56 72 00 00 00 06 // 0xB0 = PM,PM, 0x5672 = 07:08:50 + 12:00:00 = 19:08:50
+b0 02 00 4d 56 79 56 79 ff ff ff fb // 0xB0 = PM,PM, 0x5679 = 07:08:57 + 12:00:00 = 19:08:57
+b0 02 00 4e 56 82 56 82 00 00 00 05 // 0xB0 = PM,PM, 0x5682 = 07:09:06 + 12:00:00 = 19:09:06
+b0 02 00 4f 56 e7 56 e7 ff ff ff fb // 0xB0 = PM,PM, 0x56E7 = 07:10:47 + 12:00:00 = 19:10:47
+b0 02 00 50 56 f3 56 f3 00 00 00 05 // 0xB0 = PM,PM, 0x56F3 = 07:10:59 + 12:00:00 = 19:10:59
+b0 02 00 51 57 1d 57 1d ff ff ff fb // 0xB0 = PM,PM, 0x571D = 07:11:41 + 12:00:00 = 19:11:41
+b0 02 00 52 57 23 57 23 00 00 00 05 // 0xB0 = PM,PM, 0x5723 = 07:11:47 + 12:00:00 = 19:11:47
+b0 02 00 53 57 4f 57 4f ff ff ff fb // 0xB0 = PM,PM, 0x574F = 07:12:31 + 12:00:00 = 19:12:31
+b0 02 00 54 57 51 57 51 00 00 00 05 // 0xB0 = PM,PM, 0x5751 = 07:12:33 + 12:00:00 = 19:12:33
+05 ab
+```
+
+```text
+00 01 
+80 01 00 01 64 42 64 42 00 00 00 00 
+00 d1 00 04 64 4a 00 00 00 00 00 00 // 0xD1 = 209 Fehler beim DC-Eingang 1
+00 d2 00 05 64 4a 00 00 00 00 00 00 // 0xD2 = 210 Fehler beim DC-Eingang 2
+00 cf 00 06 65 76 00 00 00 00 00 dc // 0xCF = 207 Unterspannung am DC-Eingangsport 1
+80 02 00 09 6a b3 6a b3 ff ff ff f6 
+80 02 00 0a 6a b8 6a b8 ff ff ff fb 
+80 02 00 0b 6b cf 6b cf ff ff fe e9 
+40 8f 00 0c 64 4a 6c 19 00 03 07 a3 // 0x8F = 143 Netzunterspannung
+40 93 00 0d 64 4a 6c 19 00 00 00 00 // 0x93 = 147 Stromnetzausfall
+80 02 00 0e 6c ac 6c ac ff ff ff 23 
+80 02 00 0f 6c b1 6c b1 ff ff ff fb 
+80 02 00 10 6c b8 6c b8 ff ff ff f9 
+80 02 00 11 6c be 6c be ff ff ff fa 
+80 02 00 12 6c c3 6c c3 ff ff ff fb 
+80 02 00 13 6c ca 6c ca ff ff ff f9 
+2f 89
+```
 
 ```text
 00 01 <-- Alarm Version number
-80 01 00 01 62 26 62 26 00 00 00 00 
-00 d1 00 04 62 2e 00 00 00 00 00 00
-00 d2 00 05 62 2e 00 00 00 00 00 00
-00 cf 00 06 63 5a 00 00 00 00 00 dc
-40 8f 00 0c 62 2e 69 fd 00 03 07 a3
-40 93 00 0d 62 2e 69 fd 00 00 00 00
-80 02 00 22 6c a4 6c a4 ff ff ff fa
+80 01 00 01 62 26 62 26 00 00 00 00 // 0x6226 = 07:58:46; 0x01 =
+00 d1 00 04 62 2e 00 00 00 00 00 00 // 0x622E = 07:58:54; 0xD1 = 209 Fehler beim DC-Eingang 1
+00 d2 00 05 62 2e 00 00 00 00 00 00 // 0x622E = 07:58:54; 0xD2 = 210 Fehler beim DC-Eingang 2
+00 cf 00 06 63 5a 00 00 00 00 00 dc // 0x635A = 08:03:54; 0xCF = 207 Unterspannung am DC-Eingangsport 1
+40 8f 00 0c 62 2e 69 fd 00 03 07 a3 // 0x622E = 07:58:54; 0x8F = 143 Netzunterspannung
+40 93 00 0d 62 2e 69 fd 00 00 00 00 // 0x622E = 07:58:54; 0x93 = 147 Stromnetzausfall
+80 02 00 22 6c a4 6c a4 ff ff ff fa // 0x6CA4 = 08:43:32; 0x02 = 
 80 02 00 23 6c ab 6c ab ff ff ff f9
 80 02 00 24 6c ec 6c ec ff ff ff bf
 80 02 00 25 6c f1 6c f1 ff ff ff fb
@@ -757,6 +1096,7 @@ Es werden immer in 12 byte zusammengefaßt, wobei die ersten beiden die Alarm Ve
 80 02 00 28 6d 22 6d 22 ff ff ff f6
 80 02 00 29 6d 27 6d 27 ff ff ff fb
 80 02 00 2a 6d 32 6d 32 ff ff ff f5
+53 03 <-- CRC-16 / CRC-Modbux
 |...| |...| |...| |...| |...| |...|
 +2 +3 +4 +5 +6 +7 +8 +9 +10.. +12..
 <WCode>     |     |     |     |
@@ -970,6 +1310,18 @@ Mit SubCmd `0x03` Type_Lock und `0x04` Type_Unlock kann man ein Passwort (vierst
 AdminPasswd[4] = {10, 16, 50, 82}; // = 0x0A 0x10 0x32 0x52 oder 0x0A103252
 ```
 
+Nach dem Vergleich mit dem Master / AdminPassword wird das neue Passwort einfach auf 0x00000000 gesetzt und das alte Passwort mit 0xFFFFFFFF überschrieben.
+
+```c
+            if(memcmp((u8 *)AdminPasswd, (u8 *)Dtu3Detail.Property.LockOldPassword, 4) == 0)
+            {
+                memset((u8 *)Dtu3Detail.Property.LockNewPassword, 0, 4);
+                memset((u8 *)Dtu3Detail.Property.LockOldPassword, 0xff, 4);
+                memcpy((u8 *)MIMajor[PortNO].Property.Pass.PassWordSet.PWO, (u8 *)Dtu3Detail.Property.LockOldPassword, 4);
+                memcpy((u8 *)MIMajor[PortNO].Property.Pass.PassWordSet.PWN, (u8 *)Dtu3Detail.Property.LockNewPassword, 4);
+                memcpy((u8 *)MIMajor[PortNO].Property.Pass.PassWordSet.ATTime, (u8 *)Dtu3Detail.Property.Lock_Time, 2);
+            }
+```
 
 ### Wie sieht ein Device Control Kommando aus ?
 
