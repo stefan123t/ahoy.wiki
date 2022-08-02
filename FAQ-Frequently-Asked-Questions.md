@@ -67,10 +67,11 @@
       - [GetSelfCheckState | 0x1E](#getselfcheckstate--0x1e)
       - [InitDataState | 0xFF](#initdatastate--0xff)
     - [Welche Device Control DEVCONTROL_ALL (0x51) Sub Kommandos gibt es](#welche-device-control-devcontrol_all-0x51-sub-kommandos-gibt-es)
-    - [Wie kann man das Passwort setzen / zurücksetzen](#wie-kann-man-das-passwort-setzen--zurücksetzen)
     - [Wie sieht ein Device Control Kommando aus ?](#wie-sieht-ein-device-control-kommando-aus-)
+    - [Wie kann man das Passwort setzen / zurücksetzen](#wie-kann-man-das-passwort-setzen--zurücksetzen)
     - [Wie funktioniert das Active Power Limit (0x0B) Sub Kommando](#wie-funktioniert-das-active-power-limit-0x0b-sub-kommando)
-    - [Wie funktioniert das Power Faktor Setzen (0x0C) Kommando](#wie-funktioniert-das-power-faktor-setzen-0x0c-kommando)
+    - [Wie funktioniert das Reactive Power Limit Setzen (0x0D) Kommando](#wie-funktioniert-das-reactive-power-limit-setzen-0x0d-kommando)
+    - [Wie funktioniert das Power Faktor Setzen (0x0D) Kommando](#wie-funktioniert-das-power-faktor-setzen-0x0d-kommando)
     - [Welche Parameter Setzen PARASET_ALL (0x52) Kommandos gibt es](#welche-parameter-setzen-paraset_all-0x52-kommandos-gibt-es)
     - [Welche File Multi-Package Kommandos gibt es](#welche-file-multi-package-kommandos-gibt-es)
     - [Wie wird das DOWN_PRO (0x0E) / DOWN_DAT (0x0A) verwendet](#wie-wird-das-down_pro-0x0e--down_dat-0x0a-verwendet)
@@ -906,6 +907,37 @@ Device Control:
 
 
 ### Welche Device Info REQ_ARW_DAT_ALL (0x15) Sub Kommandos gibt es
+
+<details><summary>source code</summary>
+<p>
+
+```c
+typedef enum
+{
+    InverterDevInform_Simple = 0, // 0x00
+    InverterDevInform_All = 1, // 0x01
+    GridOnProFilePara = 2, // 0x02
+    HardWareConfig = 3, // 0x03
+    SimpleCalibrationPara = 4, // 0x04
+    SystemConfigPara = 5, // 0x05
+    RealTimeRunData_Debug = 11, // 0x0b
+    RealTimeRunData_Reality = 12, // 0x0c
+    RealTimeRunData_A_Phase = 13, // 0x0d
+    RealTimeRunData_B_Phase = 14, // 0x0e
+    RealTimeRunData_C_Phase = 15, // 0x0f
+    //Alarm data - all unsent alarms
+    AlarmData = 17, // 0x11
+    //Alarm data - all pending alarms
+    AlarmUpdate = 18, // 0x12
+    RecordData = 19, // 0x13
+    InternalData = 20, // 0x14
+    GetLossRate = 21, // 0x15
+    GetSelfCheckState = 30, // 0x1e
+    InitDataState = 0xff, // 0xFF
+} DataType;
+```
+</p>
+</details>
 
 SubCmd =
 * InverterDevInform_Simple (0x00)
@@ -2007,45 +2039,61 @@ RX D1 72615582 72615582 81 50
 ------------------------------------------------------------------------------------------
 
 
-
 ### Welche Device Control DEVCONTROL_ALL (0x51) Sub Kommandos gibt es
 
-SubCmd =
-* Type_TurnOn (0x00) Boot
-* Type_TurnOff (0x01) Shutdown
-* Type_Restart (0x02)
-* Type_Lock (0x03)
-* Type_Unlock (0x04)
-* Type_CleanState_LockAndAlarm (0x14) Lock Alarm löschen
-* Type_ActivePowerContr (0x0B) Active Power Limit
-* Type_ReactivePowerContr (0x0C) Reactive Power Limit
-* Type_PFSet (0x0D) Power Faktor Limit
-* Type_SelfInspection (0x28) Selbsttest
+<details><summary>source code</summary>
+<p>
 
 ```c
 typedef enum
 {
-    InverterDevInform_Simple = 0, // 0x00
-    InverterDevInform_All = 1, // 0x01
-    GridOnProFilePara = 2, // 0x02
-    HardWareConfig = 3, // 0x03
-    SimpleCalibrationPara = 4, // 0x04
-    SystemConfigPara = 5, // 0x05
-    RealTimeRunData_Debug = 11, // 0x0b
-    RealTimeRunData_Reality = 12, // 0x0c
-    RealTimeRunData_A_Phase = 13, // 0x0d
-    RealTimeRunData_B_Phase = 14, // 0x0e
-    RealTimeRunData_C_Phase = 15, // 0x0f
-    //Alarm data - all unsent alarms
-    AlarmData = 17, // 0x11
-    //Alarm data - all pending alarms
-    AlarmUpdate = 18, // 0x12
-    RecordData = 19, // 0x13
-    InternalData = 20, // 0x14
-    GetLossRate = 21, // 0x15
-    GetSelfCheckState = 30, // 0x1e
-    InitDataState = 0xff, // 0xFF
-} DataType;
+    Type_TurnOn = 0, // 0x00
+    Type_TurnOff = 1, // 0x01
+    Type_Restart = 2, // 0x02
+    Type_Lock = 3, // 0x03
+    Type_Unlock = 4, // 0x04
+    Type_ActivePowerContr = 11, // 0x0b
+    Type_ReactivePowerContr = 12, // 0x0c
+    Type_PFSet = 13, // 0x0d
+    Type_CleanState_LockAndAlarm = 20, // 0x14
+    //dong 06-15
+    Type_SelfInspection = 40, // 0x28 // self-inspection of grid-connected protection files
+    Type_Init = 0xff, //0xff
+} DevControlType;
+```
+</p>
+</details>
+
+SubCmd =
+* [x] Type_TurnOn (0x00) Boot
+* [x] Type_TurnOff (0x01) Shutdown
+* [x] Type_Restart (0x02)
+* [ ] Type_Lock (0x03)
+* [ ] Type_Unlock (0x04)
+* [x] Type_ActivePowerContr (0x0B) Active Power Limit
+* [ ] Type_ReactivePowerContr (0x0C) Reactive Power Limit
+* [ ] Type_PFSet (0x0D) Power Faktor Limit
+* [ ] Type_CleanState_LockAndAlarm (0x14) Lock Alarm löschen
+* [ ] Type_SelfInspection (0x28) Selbsttest
+* [ ] Type_Init (0xFF)
+
+
+### Wie sieht ein Device Control Kommando aus ?
+
+```text
+7E 51 81101507 81101507 81 00 00 B001 61 7F Type_TurnOn 0x00
+7E 51 81101507 81101507 81 01 00 2000 F1 7F Type_TurnOff 0x01
+7E 51 81101507 81101507 81 02 00 D000 02 7F Type_Restart 0x02
+^^------------------------------------------ SOF Start of Frame 0x7E
+   ^^--------------------------------------- MainCmd 0x51 DEVCONTROL_ALL
+      ^^^^^^^^------------------------------ WR Serial ID
+               ^^^^^^^^--------------------- DTU Serial ID wird vom NRF24 überschrieben, da initial vom Treiber gesetzt
+                        ^^------------------ Single Frame ID
+                           ^^--------------- SubCmd siehe oben
+                           ^^^^^------------ Control Mode ? immer zwei Byte im Gen3 Protokoll
+                                 ^^^^------- CRC16 / CRC-Modbus über die Daten, nach und excl. Frame ID!
+                                      ^^---- CRC8
+                                         ^^- EOF End of Frame 0x7F
 ```
 
 ### Wie kann man das Passwort setzen / zurücksetzen
@@ -2068,27 +2116,7 @@ Nach dem Vergleich mit dem Master / AdminPassword wird das neue Passwort einfach
             }
 ```
 
-### Wie sieht ein Device Control Kommando aus ?
-
-```text
-7E 51 81101507 81101507 81 00 00 B001 61 7F Type_TurnOn 0x00
-7E 51 81101507 81101507 81 01 00 2000 F1 7F Type_TurnOff 0x01
-7E 51 81101507 81101507 81 02 00 D000 02 7F Type_Restart 0x02
-^^------------------------------------------ SOF Start of Frame 0x7E
-   ^^--------------------------------------- MainCmd 0x51 DEVCONTROL_ALL
-      ^^^^^^^^------------------------------ WR Serial ID
-               ^^^^^^^^--------------------- DTU Serial ID wird vom NRF24 überschrieben, da initial vom Treiber gesetzt
-                        ^^------------------ Single Frame ID
-                           ^^--------------- SubCmd siehe oben
-                           ^^^^^------------ Control Mode ? immer zwei Byte im Gen3 Protokoll
-                                 ^^^^------- CRC16 / CRC-Modbus über die Daten, nach und excl. Frame ID!
-                                      ^^---- CRC8
-                                         ^^- EOF End of Frame 0x7F
-```
-
-
 ### Wie funktioniert das Active Power Limit (0x0B) Sub Kommando 
-
 
 Leistungsreduzierung HM300 · Issue #35 · tbnobody/OpenDTU
 https://github.com/tbnobody/OpenDTU/issues/35
@@ -2122,12 +2150,26 @@ Und das wird dann wiederum als `temp_dat[10] = 0x0b` und `temp_dat[11] = 0x00` a
 
 Vielleicht wäre es übersichtlicher, wenn du `Desc[0]` und `[1]` in der Reihenfolge vertauschst, das liest sich besser, so landet es ja am Ende im Befehl, erst [0] dann [1]
 
-### Wie funktioniert das Power Faktor Setzen (0x0C) Kommando
+### Wie funktioniert das Reactive Power Limit Setzen (0x0D) Kommando
 
 ```text
-81 0b 00 00 64 00 0a
+81 0C 00 00 64 00 0a
 ^^------------------- SingleFrameID
-   ^^---------------- SubCmd bzw. DevControlType: 0x0b = Type_ActivePowerContr
+   ^^---------------- SubCmd bzw. DevControlType: 0x0C = Type_ReactivePowerContr
+   ^^ ^^------------- Control Mode
+         ^^ ^^------- PowerPFDev.SetValut 0x0064 = 4.0 W
+               ^^ ^^- PowerPFDev.Desc das müsste m.W. immer (?) mit 0x00 01 angegeben sein
+```
+
+Sollte also `51 74403329 78563412 81 0D00 0000 0000 0601 14` oder sowas sein.... 
+Schreibt halt m.W. einen PowerFactor, aber Du hast glaube ne DTU mit der Du das ggf. korrigieren kannst oder ?
+
+### Wie funktioniert das Power Faktor Setzen (0x0D) Kommando
+
+```text
+81 0D 00 00 64 00 0a
+^^------------------- SingleFrameID
+   ^^---------------- SubCmd bzw. DevControlType: 0x0D = Type_PFSet
    ^^ ^^------------- Control Mode
          ^^ ^^------- PowerPFDev.SetValut 0x0064 = 4.0 W
                ^^ ^^- PowerPFDev.Desc das müsste m.W. immer (?) mit 0x00 01 angegeben sein
