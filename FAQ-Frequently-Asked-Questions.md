@@ -62,7 +62,7 @@
       - [RealTimeRunData_Debug | 0x0B](#realtimerundata_debug--0x0b)
       - [RealTimeRunData_Reality | 0x0C](#realtimerundata_reality--0x0c)
     - [Wie sieht das Device Info Kommando Alarm Data 0x11 / Alarm Update 0x12 aus ?](#wie-sieht-das-device-info-kommando-alarm-data-0x11--alarm-update-0x12-aus-)
-      - [InternalData | 0x014](#internaldata--0x014)
+      - [InternalData | 0x14](#internaldata--0x14)
       - [GetLossRate | 0x15](#getlossrate--0x15)
       - [GetSelfCheckState | 0x1E](#getselfcheckstate--0x1e)
       - [InitDataState | 0xFF](#initdatastate--0xff)
@@ -834,6 +834,7 @@ Tausche mal noch die DTU ID gegen die richtige, sonst antwortet der WR sich selb
 
 <details><summary>traces</summary>
 <p>
+
 ```
 23:01:43.299 > Fetch inverter: 112172615582
 23:01:43.299 > sendCommand: BROADCAST
@@ -1003,6 +1004,7 @@ Das erste Byte `0x95` ist die Antwort `0x15 | 0x80 = 0x95`
 
 <details><summary>traces</summary>
 <p>
+
 ```
 23:41:51.618 > Fetch inverter: 112172615582
 23:41:51.618 > sendCommand: InverterDevInform_Simple
@@ -1036,6 +1038,7 @@ Weiter gehts:
 
 <details><summary>traces</summary>
 <p>
+
 ```
 23:55:48.318 > Fetch inverter: 112172615582
 23:55:48.318 > sendCommand: InverterDevInform_All
@@ -1081,6 +1084,7 @@ You are right 😅
 
 <details><summary>traces 1</summary>
 <p>
+
 ```
 22:02:09.582 > Fetch inverter: 112172615582
 22:02:09.583 > 
@@ -1119,6 +1123,7 @@ Ok danke. :) ich versuche gerade was daraus zu lesen.
 
 <details><summary>traces 2</summary>
 <p>
+
 ```
 22:49:42.341 > Fetch inverter: 112172615582
 22:49:42.341 > 
@@ -1187,6 +1192,7 @@ RX 95 72615582 72615582 88 3F88 0000 42B4 5C29 3E0F 0000 42BE 44FE 5E  UsartNrf3
 
 <details><summary>traces</summary>
 <p>
+
 ```
 22:53:57.406 > Fetch inverter: 112172615582
 22:53:57.406 > 
@@ -1258,6 +1264,7 @@ Die Funktion UsartNrf3_Process_DevRunReality() ist etwas komplexer, je nach Inve
 
 <details><summary>traces</summary>
 <p>
+
 ```
 22:08:29.683 > Fetch inverter: 112172615582
 22:08:29.683 > 
@@ -1806,10 +1813,11 @@ typedef union
 ```
 
 
-#### InternalData | 0x014
+#### InternalData | 0x14
 
 <details><summary>traces</summary>
 <p>
+
 ```
 22:06:44.659 > Fetch inverter: 112172615582
 22:06:44.659 > 
@@ -1845,6 +1853,7 @@ RX 95 72615582 72615582 82 014B 0361 0361 660A 31
 
 <details><summary>traces</summary>
 <p>
+
 ```
 22:00:39.560 > Fetch inverter: 112172615582
 22:00:39.560 > 
@@ -1875,6 +1884,7 @@ Vielleicht sind diese Zähler bei einigen am Überlaufen ?
 
 <details><summary>traces</summary>
 <p>
+
 ```
 21:57:39.511 > Fetch inverter: 112172615582
 21:57:39.512 > 
@@ -1958,6 +1968,7 @@ TX 15 72615582 78563412 FF <CRC8>
 
 <details><summary>traces</summary>
 <p>
+
 ```
 23:13:06.763 > Fetch inverter: 112172615582
 23:13:06.763 > sendCommand: DevInform
