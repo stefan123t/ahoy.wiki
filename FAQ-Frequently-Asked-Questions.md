@@ -1079,6 +1079,9 @@ b0 02 00 54 57 51 57 51 00 00 00 05 // 0xB0 = PM,PM, 0x5751 = 07:12:33 + 12:00:0
 05 ab
 ```
 
+80 0B00 623B5E4B 0000 000B 00000000 2F87 2B6A BD BD6A 1
+
+
 ```text
 00 01 
 80 01 00 01 64 42 64 42 00 00 00 00 
@@ -1559,6 +1562,497 @@ Wir verwenden ja schon länger den zweiten Fall 0x0b für die Status Meldungen
                                                                  ^^---- CRC8
                                                                     ^^- EOF End of Frame 0x7F
 ```
+
+#### BROADCAST 0x02
+
+BROADCAST ist MainCmd 0x02 und SubCmd 0x00. Also m.E. 02 72615582 78563412 00 CRC8 
+Tausche mal noch die DTU ID gegen die richtige, sonst antwortet der WR sich selbst.
+
+
+```
+23:01:43.299 > Fetch inverter: 112172615582
+23:01:43.299 > sendCommand: BROADCAST
+23:01:43.302 >  >>> Command BROADCAST <<<
+23:01:43.305 > 
+23:01:43.305 > sendStatsRequest
+23:01:43.308 > sendAlarmLogRequest
+23:01:43.308 > sendEsbPacket
+23:01:43.310 > TX 02 72 61 55 82 78 56 34 12 00 CE 
+23:01:45.341 > RX Period End
+23:01:45.342 > All missing
+23:01:45.342 > Nothing received, resend whole request
+23:01:45.347 > TX 02 72 61 55 82 78 56 34 12 00 CE 
+23:01:47.373 > RX Period End
+23:01:47.373 > All missing
+23:01:47.373 > Nothing received, resend whole request
+23:01:47.378 > TX 02 72 61 55 82 78 56 34 12 00 CE 
+23:01:49.404 > RX Period End
+23:01:49.404 > All missing
+23:01:49.404 > Nothing received, resend whole request
+23:01:49.409 > TX 02 72 61 55 82 78 56 34 12 00 CE 
+23:01:51.434 > RX Period End
+23:01:51.435 > All missing
+23:01:51.435 > Nothing received, resend count exeeded
+```
+
+TX 02 72615582 78563412 00 CE 
+
+
+@drschiffler hier sind schon mal die ersten DevInform Anfragen und Antworten interpretiert anhand des DTU-Pro Source Codes.
+Falls Du neben dem DevControl auch die o.g. DevInform Pakete einbauen möchtest ?
+Speziell das -vvv- u.g. InverterDevInform_Simple ist hilfreich, da es u.a. die Hardware und Firmware Version beinhaltet!
+
+
+#### InitDataState | 0xFF
+
+DevInform 0x15 mit 0xFF als SubCmd ?
+TX 15 72615582 78563412 FF <CRC8>
+
+```
+23:13:06.763 > Fetch inverter: 112172615582
+23:13:06.763 > sendCommand: DevInform
+23:13:06.766 >  >>> Command DevInform <<<
+23:13:06.768 > 
+23:13:06.768 > sendEsbPacket
+23:13:06.771 > TX 15 72 61 55 82 78 56 34 12 FF 26 
+23:13:08.795 > RX Period End
+23:13:08.795 > All missing
+23:13:08.795 > Nothing received, resend whole request
+23:13:08.800 > TX 15 72 61 55 82 78 56 34 12 FF 26 
+23:13:10.826 > RX Period End
+23:13:10.826 > All missing
+23:13:10.826 > Nothing received, resend whole request
+23:13:10.831 > TX 15 72 61 55 82 78 56 34 12 FF 26 
+23:13:10.866 > Interrupt received |  > RX OK: D1 72 61 55 82 72 61 55 82 81 50 
+23:13:10.872 > FATAL: (lib/Hoymiles/src/inverters/InverterAbstract.cpp, 51) fragment too short
+23:13:12.857 > RX Period End
+23:13:12.857 > All missing
+23:13:12.857 > Nothing received, resend whole request
+23:13:12.862 > TX 15 72 61 55 82 78 56 34 12 FF 26 
+23:13:14.888 > RX Period End
+23:13:14.888 > All missing
+23:13:14.888 > Nothing received, resend count exeeded
+```
+
+
+```
+TX 15 72615582 78563412 FF 26   InitDataState 0xFF
+RX D1 72615582 72615582 81 50 
+                        ^^----- ???
+```
+
+15 72 61 55 82 78 56 34 12 80 0X00 <timestamp> 0000 0000 00000000 CRC16 CRC8 für X 0, 1, 2, 3, 4, 5 ?
+Auf irgendeinen dieser DevInform Anfragen muss der WR doch antworten ?
+Das selbe verwenden wir ja schon lange mit RealTimeRunData_Debug 0x0B.
+Ja, dass wäre schön. Vorallem HW Rev und FW Rev sind relevant.
+
+15 72 61 55 82 78 56 34 12 80 0000 <timestamp> 0000 0000 00000000 CRC16 CRC8 // InverterDevInform_Simple 0x00
+15 72 61 55 82 78 56 34 12 80 0100 <timestamp> 0000 0000 00000000 CRC16 CRC8 // InverterDevInform_All 0x01
+15 72 61 55 82 78 56 34 12 80 0200 <timestamp> 0000 0000 00000000 CRC16 CRC8 // GridOnProFilePara 0x02
+15 72 61 55 82 78 56 34 12 80 0300 <timestamp> 0000 0000 00000000 CRC16 CRC8 // HardWareConfig 0x03
+15 72 61 55 82 78 56 34 12 80 0400 <timestamp> 0000 0000 00000000 CRC16 CRC8 // SimpleCalibrationPara 0x04
+15 72 61 55 82 78 56 34 12 80 0500 <timestamp> 0000 0000 00000000 CRC16 CRC8 // SystemConfigPara 0x05
+15 72 61 55 82 78 56 34 12 80 0C00 <timestamp> 0000 0000 00000000 CRC16 CRC8 // RealTimeRunData_Reality 0x0C
+15 72 61 55 82 78 56 34 12 80 1400 <timestamp> 0000 0000 00000000 CRC16 CRC8 // InternalData 0x14
+15 72 61 55 82 78 56 34 12 80 1500 <timestamp> 0000 0000 00000000 CRC16 CRC8 // GetLossRate 0x15
+15 72 61 55 82 78 56 34 12 80 1E00 <timestamp> 0000 0000 00000000 CRC16 CRC8 // GetSelfCheckState 0x1E
+welches Format hat der TimeStamp?
+Timestamp sind 4 Byte wie üblich.
+Unix Epoch Format
+
+
+
+#### InverterDevInform_Simple | 0x00
+
+```
+23:41:51.618 > Fetch inverter: 112172615582
+23:41:51.618 > sendCommand: InverterDevInform_Simple
+23:41:51.623 > sendEsbPacket
+23:41:51.623 > TX 15 72 61 55 82 78 56 34 12 80 00 00 62 E6 F7 1F 00 00 00 00 00 00 00 00 24 A3 B2 
+23:41:51.683 > Interrupt received |  > RX OK: 95 72 61 55 82 72 61 55 82 81 27 1A 10 10 10 15 02 00 03 00 20 01 00 00 6C 17 77 
+23:41:51.871 > RX Period End
+23:41:51.871 > Success
+```
+
+jetzt geht es ans parsen...
+@klahus1 Danke fürs loggen, hier die Antwort, da kann jetzt jeder seine HW Version und Firmware Version überprüfen!
+
+```
+TX 15 72615582 78563412 80 0000 62E6F71F 0000 00000000 0000 24A3 B2    InverterDevInform_Simple 0x00
+RX 95 72615582 72615582 81 271A 1010 1015 0200 0300 2001 0000 6C17 77  
+                           ^^^^--------------------------------------- AppFWBuild_VER Application version
+                                ^^^^---------------------------------- HW_PNH Hardware part number
+                                     ^^^^----------------------------- HW_PNL Hardware part number
+                                          ^^^^------------------------ HW_VER Hardware version
+                                               ^^^^------------------- GPFCode Grid-connected protection file code
+                                                    ^^^^-------------- GPFVer Grid-connected protection file version
+                                                         ^^^^⁻-------- ReservedPara Reserved parameters
+```
+
+Weiter gehts:
+
+#### InverterDevInform_All | 0x01
+
+```
+23:55:48.318 > Fetch inverter: 112172615582
+23:55:48.318 > sendCommand: InverterDevInform_All
+23:55:48.323 > sendEsbPacket
+23:55:48.323 > TX 15 72 61 55 82 78 56 34 12 80 01 00 62 E6 FA 64 00 00 00 00 00 00 00 00 ED 24 8B 
+23:55:48.386 > Interrupt received |  > RX OK: 95 72 61 55 82 72 61 55 82 81 27 1A 07 E4 02 C3 05 84 00 66 00 00 00 00 84 F4 9C 
+23:55:48.570 > RX Period End
+23:55:48.570 > Success
+```
+
+Hier scheint irgendwas mit der Antwort noch nicht ganz zu passen, u.a. ist bereits die HW_PNH eine andere als bei der InverterDevInform_Simple Antwort.
+Die laut DTU-Pro vorhandenen Details danach sind offenbar auch nicht enthalten. Hmm.
+```
+TX 15 72615582 78563412 80 0100 62E6FA64 0000 00000000 0000 ED24 8B    InverterDevInform_All 0x01
+RX 95 72615582 72615582 81 271A 07E4 02C3 0584 0066 0000 0000 84F4 9C  UsartNrf3_Process_DevInform_All()
+                           ^^^^--------------------------------------- AppFWBuild_VER Application version
+                                ^^^^---------------------------------- AppFWBuild_YYYY Application firmware compilation time-year
+                                     ^^^^----------------------------- AppFWBuild_MMDD Application firmware compilation time-month. day
+                                          ^^^^------------------------ AppFWBuild_HHMM Application version
+                                               ^^^^------------------- USFWBuild_VER Hardware part number
+                                                    ^^^^-------------- HW_PNH Hardware part number
+                                                         ^^^^--------- AppFW_PNL Hardware part number
+                                                         ^^^^--------- AppFW_PNL Hardware part number ???
+                                                         ^^^^--------- HWSPECVER Hardware version ???
+                                                         ^^^^--------- GPFCode Grid-connected protection file code ???
+                                                         ^^^^--------- GPFVer Grid-connected protection file version ???
+```
+
+Was bedeutet hier eigentlich nochmals 95 als Byte?
+
+F1 bedeutet ja, das er die Anfrage verworfen hat.
+Und 95?
+Das ist die Antwort auf die Anfrage mit 0x15. Es ist immer +0x80 zw. Anfrage und Antwort.
+0x51 -> 0xD1
+You are right 😅
+
+
+#### GetSelfCheckState | 0x1E
+
+```
+21:57:39.511 > Fetch inverter: 112172615582
+21:57:39.512 > 
+21:57:39.512 >  >>> sendCommand: GetSelfCheckState | 0x1E | 30
+21:57:39.517 > 
+21:57:39.517 > sendEsbPacket
+21:57:40.568 > TX 15 72 61 55 82 78 56 34 11 80 1E 00 62 E8 30 33 00 00 00 00 00 00 00 00 F5 F1 C9 
+21:57:40.631 > Interrupt received |  > RX OK: 95 72 61 55 82 72 61 55 82 81 00 01 00 00 00 00 00 00 CB 50 8E 
+21:57:41.614 > RX Period End
+21:57:41.614 > Success
+```
+
+
+Die GetSelfCheckState 0x1E Anfrage wird in UsartNrf3_Process_Self_Check_State mit der Hilfsfunktion UsartNrf3_Process_GetDatatoProBuffer in einen pProBuffer kopiert. Erst danach werden die Werte ausgelesen.
+
+```
+TX 15 72615582 78563411 80 1E00 62E83033 0000 00000000 0000 F5F1 C9    GetSelfCheckState 0x1E
+RX 95 72615582 72615582 81 0001 0000 0000 0000 CB50 8E                 UsartNrf3_Process_Self_Check_State()
+                           ^^^^--------------------------------------- ver Data version
+                                ^^^^---------------------------------- st Test status (2<=st<=6 Collecting / Collection completed)
+                                     ^^^^----------------------------- gpf Grid-connected rule file code
+                                          ^^^^------------------------ gpf_ver Grid-connected rule file version
+                                               //st 4 to 6 There is no subsequent data
+...                                            // 2<=st<=3 
+                                               //First-level overvoltage self-test test results
+                                               ^^^^------------------- code  
+                                               ^^^^------------------- dflt_val
+                                               ^^^^------------------- dflt_tim
+                                               ^^^^------------------- rslt_val
+                                               ^^^^------------------- rslt_tim
+                                               //First-level undervoltage self-test test results
+                                               ^^^^------------------- code  
+                                               ^^^^------------------- dflt_val
+                                               ^^^^------------------- dflt_tim
+                                               ^^^^------------------- rslt_val
+                                               ^^^^------------------- rslt_tim
+                                               //Secondary overvoltage self-test test results
+                                               ^^^^------------------- code  
+                                               ^^^^------------------- dflt_val
+                                               ^^^^------------------- dflt_tim
+                                               ^^^^------------------- rslt_val
+                                               ^^^^------------------- rslt_tim
+                                               //Secondary undervoltage self-test test results
+                                               ^^^^------------------- code  
+                                               ^^^^------------------- dflt_val
+                                               ^^^^------------------- dflt_tim
+                                               ^^^^------------------- rslt_val
+                                               ^^^^------------------- rslt_tim
+                                               //First-level over-frequency self-test test results
+                                               ^^^^------------------- code  
+                                               ^^^^------------------- dflt_val
+                                               ^^^^------------------- dflt_tim
+                                               ^^^^------------------- rslt_val
+                                               ^^^^------------------- rslt_tim
+                                               //First-level underfrequency self-test test results
+                                               ^^^^------------------- code  
+                                               ^^^^------------------- dflt_val
+                                               ^^^^------------------- dflt_tim
+                                               ^^^^------------------- rslt_val
+                                               ^^^^------------------- rslt_tim
+                                               //Secondary over-frequency self-test test results
+                                               ^^^^------------------- code  
+                                               ^^^^------------------- dflt_val
+                                               ^^^^------------------- dflt_tim
+                                               ^^^^------------------- rslt_val
+                                               ^^^^------------------- rslt_tim
+                                               //Secondary underfrequency self-test test results
+                                               ^^^^------------------- code  
+                                               ^^^^------------------- dflt_val
+                                               ^^^^------------------- dflt_tim
+                                               ^^^^------------------- rslt_val
+                                               ^^^^------------------- rslt_tim
+```
+
+
+
+#### GetLossRate | 0x15
+
+
+```
+22:00:39.560 > Fetch inverter: 112172615582
+22:00:39.560 > 
+22:00:39.560 >  >>> sendCommand: GetLossRate | 0x15 | 21
+22:00:39.566 > 
+22:00:39.566 > sendEsbPacket
+22:00:39.566 > TX 15 72 61 55 82 78 56 34 11 80 15 00 62 E8 30 E7 00 00 00 00 00 00 00 00 3B 54 7D 
+22:00:39.624 > Interrupt received |  > RX OK: 95 72 61 55 82 72 61 55 82 81 9B 26 09 30 8F C8 D7 
+22:00:40.612 > RX Period End
+22:00:40.613 > Success
+```
+
+Die Information in GetLossRate 0x15 sind m.E. sehr sinnvoll, da hier die RX/TX Statistik des Wechselrichters zu finden ist.
+```
+TX 15 72615582 78563411 80 1500 62E830E7 0000 00000000 0000 3B54 7D    GetLossRate 0x15
+RX 95 72615582 72615582 81 9B26 0930 8FC8 D7                           UsartNrf3_Process_DevInform_GetLossRate()
+                           ^^^^--------------------------------------- MI_CF_Num_Start/End Micro-inverse receive count
+                                ^^^^---------------------------------- MI_RF_Num_Start/End Micro-inverse send count
+```
+Man muß die Werte auf DTU Seite initialisieren, falls diese (noch) 0 sind. 
+Danach kann man diese Start Werte von den aktuellen Werte (End) abziehen und erhält die aktuelle Differenz.
+Vielleicht sind diese Zähler bei einigen am Überlaufen ?
+
+
+#### HardWareConfig | 0x03
+
+```
+22:02:09.582 > Fetch inverter: 112172615582
+22:02:09.583 > 
+22:02:09.583 >  >>> sendCommand: HardWareConfig | 0x03 | 3
+22:02:09.588 > 
+22:02:09.588 > sendEsbPacket
+22:02:09.588 > TX 15 72 61 55 82 78 56 34 11 80 03 00 62 E8 31 41 00 00 00 00 00 00 00 00 8F C1 ED 
+22:02:09.643 > Interrupt received |  > RX OK: 95 72 61 55 82 72 61 55 82 01 00 01 10 10 10 15 02 00 10 10 00 00 27 10 00 B0 15 
+22:02:09.678 > Interrupt received |  > RX OK: 95 72 61 55 82 72 61 55 82 02 00 01 A7 F0 3D 46 66 66 3E 66 29 5F 3B 4B 33 9C 4B 
+22:02:09.740 > Interrupt received |  > RX OK: 95 72 61 55 82 72 61 55 82 03 3C 22 D7 0A 3C A3 B3 68 3E 2A F8 38 3D 42 00 00 BA 
+22:02:09.794 > Interrupt received |  > RX OK: 95 72 61 55 82 72 61 55 82 04 40 60 00 00 40 C0 66 66 3F A6 CC CD 41 2C EB 85 AA 
+22:02:09.835 > Interrupt received |  > RX OK: 95 72 61 55 82 72 61 55 82 05 3F 91 00 00 42 3C 00 00 43 11 00 00 43 E1 00 00 B0 
+22:02:09.897 > Interrupt received |  > RX OK: 95 72 61 55 82 72 61 55 82 06 43 66 00 00 43 52 7A E1 3F 74 00 00 41 80 00 00 B6 
+22:02:09.933 > Interrupt received |  > RX OK: 95 72 61 55 82 72 61 55 82 07 42 70 00 00 41 B0 00 00 42 70 00 00 41 38 F5 C3 2C 
+22:02:09.992 > Interrupt received |  > RX OK: 95 72 61 55 82 72 61 55 82 88 3F 88 00 00 42 B4 5C 29 3E 0F 00 00 42 BE 44 FE 5E 
+22:02:10.634 > RX Period End
+22:02:10.634 > Middle missing
+22:02:10.634 > Request retransmit: 5
+22:02:10.637 > TX 15 72 61 55 82 78 56 34 11 85 5F 
+22:02:10.687 > Interrupt received |  > RX OK: 95 72 61 55 82 72 61 55 82 05 3F 91 00 00 42 3C 00 00 43 11 00 00 43 E1 00 00 B0 
+22:02:10.725 > RX Period End
+22:02:10.726 > Middle missing
+22:02:10.726 > Request retransmit: 5
+22:02:10.728 > TX 15 72 61 55 82 78 56 34 11 85 5F 
+22:02:10.774 > Interrupt received |  > RX OK: 95 72 61 55 82 72 61 55 82 05 3F 91 00 00 42 3C 00 00 43 11 00 00 43 E1 00 00 B0 
+22:02:10.817 > RX Period End
+22:02:10.817 > Middle missing
+```
+
+
+Hier war es anscheinend nicht möglich eine erfolgreiche Nachricht vom WR zu erhalten. Hast du es öfters probiert?
+nein, nur einmal
+Ok danke. :) ich versuche gerade was daraus zu lesen.
+
+```
+22:49:42.341 > Fetch inverter: 112172615582
+22:49:42.341 > 
+22:49:42.341 >  >>> sendCommand: HardWareConfig | 0x03 | 3
+22:49:42.346 > 
+22:49:42.346 > sendEsbPacket
+22:49:42.346 > TX 15 72 61 55 82 78 56 34 11 80 03 00 62 E8 3C 66 00 00 00 00 00 00 00 00 84 EF E2 
+22:49:42.414 > Interrupt received |  > RX OK: 95 72 61 55 82 72 61 55 82 01 00 01 10 10 10 15 02 00 10 10 00 00 27 10 00 B0 15 
+22:49:42.453 > Interrupt received |  > RX OK: 95 72 61 55 82 72 61 55 82 02 00 01 A7 F0 3D 46 66 66 3E 66 29 5F 3B 4B 33 9C 4B 
+22:49:42.494 > Interrupt received |  > RX OK: 95 72 61 55 82 72 61 55 82 03 3C 22 D7 0A 3C A3 B3 68 3E 2A F8 38 3D 42 00 00 BA 
+22:49:42.531 > Interrupt received |  > RX OK: 95 72 61 55 82 72 61 55 82 04 40 60 00 00 40 C0 66 66 3F A6 CC CD 41 2C EB 85 AA 
+22:49:42.590 > Interrupt received |  > RX OK: 95 72 61 55 82 72 61 55 82 05 3F 91 00 00 42 3C 00 00 43 11 00 00 43 E1 00 00 B0 
+22:49:42.647 > Interrupt received |  > RX OK: 95 72 61 55 82 72 61 55 82 06 43 66 00 00 43 52 7A E1 3F 74 00 00 41 80 00 00 B6 
+22:49:42.687 > Interrupt received |  > RX OK: 95 72 61 55 82 72 61 55 82 07 42 70 00 00 41 B0 00 00 42 70 00 00 41 38 F5 C3 2C 
+22:49:42.747 > Interrupt received |  > RX OK: 95 72 61 55 82 72 61 55 82 88 3F 88 00 00 42 B4 5C 29 3E 0F 00 00 42 BE 44 FE 5E 
+22:49:45.392 > RX Period End
+22:49:45.393 > Middle missing
+22:49:45.393 > Request retransmit: 5
+22:49:45.395 > TX 15 72 61 55 82 78 56 34 11 85 5F 
+22:49:45.441 > Interrupt received |  > RX OK: 95 72 61 55 82 72 61 55 82 05 3F 91 00 00 42 3C 00 00 43 11 00 00 43 E1 00 00 B0 
+22:49:45.484 > RX Period End
+22:49:45.484 > Middle missing
+22:49:45.484 > Request retransmit: 5
+22:49:45.487 > TX 15 72 61 55 82 78 56 34 11 85 5F 
+22:49:45.575 > RX Period End
+22:49:45.575 > Middle missing
+22:49:45.575 > Request retransmit: 5
+22:49:45.578 > TX 15 72 61 55 82 78 56 34 11 85 5F 
+22:49:45.615 > Interrupt received |  > RX OK: 95 72 61 55 82 72 61 55 82 05 3F 91 00 00 42 3C 00 00 43 11 00 00 43 E1 00 00 B0 
+22:49:45.666 > RX Period End
+22:49:45.666 > Middle missing
+22:49:45.666 > Request retransmit: 5
+22:49:45.669 > TX 15 72 61 55 82 78 56 34 11 85 5F 
+22:49:45.703 > Interrupt received |  > RX OK: 95 72 61 55 82 72 61 55 82 05 3F 91 00 00 42 3C 00 00 43 11 00 00 43 E1 00 00 B0 
+22:49:45.757 > RX Period End
+22:49:45.757 > Middle missing
+22:49:45.757 > Request retransmit: 5
+22:49:45.760 > TX 15 72 61 55 82 78 56 34 11 85 5F 
+22:49:45.848 > RX Period End
+22:49:45.848 > Middle missing
+22:49:45.848 > Retransmit timeout
+```
+
+Hmm 🤔
+Die Ahoy DTU hat aktuell ein Limit für max. 5 Antwort Pakete im Source Code, daher ist nach dem 5ten empfangenen Paket Schluss.
+@klahus1 hat aber im ersten Anlauf bereits alle 8 Pakete mitgeloggt.
+
+
+Für die HardWareConfig 0x03 ist der Parser UsartNrf3_Process_DevInform_SystemConfig nicht im DTU-Pro Source code.
+```
+TX 15 72615582 78563411 80 0300 62E83141 0000 00000000 0000 8FC1 ED    HardWareConfig 0x03
+RX 95 72615582 72615582 01 0001 1010 1015 0200 1010 0000 2710 00B0 15 
+RX 95 72615582 72615582 02 0001 A7F0 3D46 6666 3E66 295F 3B4B 339C 4B 
+RX 95 72615582 72615582 03 3C22 D70A 3CA3 B368 3E2A F838 3D42 0000 BA 
+RX 95 72615582 72615582 04 4060 0000 40C0 6666 3FA6 CCCD 412C EB85 AA 
+RX 95 72615582 72615582 05 3F91 0000 423C 0000 4311 0000 43E1 0000 B0 
+RX 95 72615582 72615582 06 4366 0000 4352 7AE1 3F74 0000 4180 0000 B6 
+RX 95 72615582 72615582 07 4270 0000 41B0 0000 4270 0000 4138 F5C3 2C 
+RX 95 72615582 72615582 88 3F88 0000 42B4 5C29 3E0F 0000 42BE 44FE 5E  UsartNrf3_Process_DevInform_SystemConfig()
+```
+
+
+#### InternalData | 0x014
+
+
+```
+22:06:44.659 > Fetch inverter: 112172615582
+22:06:44.659 > 
+22:06:44.659 >  >>> sendCommand: InternalData | 0x014 | 20
+22:06:44.664 > 
+22:06:44.664 > sendEsbPacket
+22:06:44.664 > TX 15 72 61 55 82 78 56 34 11 80 14 00 62 E8 32 54 00 00 00 00 00 00 00 00 07 D4 71 
+22:06:44.713 > Interrupt received |  > RX OK: 95 72 61 55 82 72 61 55 82 01 00 01 9B 8A 09 F7 08 09 FF FB 00 04 00 00 04 B5 CA 
+22:06:44.750 > Interrupt received |  > RX OK: 95 72 61 55 82 72 61 55 82 82 01 4B 03 61 03 61 66 0A 31 
+22:06:45.712 > RX Period End
+22:06:45.713 > Success
+```
+
+
+```
+TX 15 72615582 78563411 80 1400 62E83254 0000 00000000 0000 07D4 71    InternalData 0x14
+RX 95 72615582 72615582 01 0001 9B8A 09F7 0809 FFFB 0004 0000 04B5 CA  UsartNrf3_Process_DevInform_InternalData()
+                           ^^^^--------------------------------------- ???
+                                ^^^^---------------------------------- 
+                                     ^^^^----------------------------- 
+                                          ^^^^------------------------ 
+                                               ^^^^------------------- 
+                                                    ^^^^-------------- 
+                                                         ^^^^--------- 
+RX 95 72615582 72615582 82 014B 0361 0361 660A 31                     
+                           ^^^^--------------------------------------- ???
+                                ^^^^---------------------------------- 
+                                     ^^^^----------------------------- 
+```
+
+
+#### RealTimeRunData_Reality | 0x0C
+
+
+```
+22:08:29.683 > Fetch inverter: 112172615582
+22:08:29.683 > 
+22:08:29.683 >  >>> sendCommand: RealTimeRunData_Reality | 0x0C | 12
+22:08:29.689 > 
+22:08:29.689 > sendEsbPacket
+22:08:29.691 > TX 15 72 61 55 82 78 56 34 11 80 0C 00 62 E8 32 BD 00 00 00 00 00 00 00 00 8B 6F B7 
+22:08:29.754 > Interrupt received |  > RX OK: 95 72 61 55 82 72 61 55 82 01 00 01 01 06 01 2F 03 1C 00 02 D4 A3 0D 14 08 EB 2C 
+22:08:29.768 > Interrupt received |  > RX OK: 95 72 61 55 82 72 61 55 82 82 13 86 02 F8 00 01 00 22 03 E8 00 B9 15 94 90 00 18 
+22:08:30.736 > RX Period End
+22:08:30.737 > Success
+```
+
+Die Funktion UsartNrf3_Process_DevRunReality() ist etwas komplexer, je nach Inverter Typ
+* Inverter_HM_OneToFour
+  diese Kondition ist etwas verwirrend da hier teilweise der selbe Wert zweimal gelesen und z.B. sowohl in PV1&PV2 oder PV3&PV4 Voltage geschrieben wird. 
+* Inverter_HM_OneToTwo
+* Inverter_HM_OneToOne
+* Inverter_Pro
+* >= Inverter_Pro
+
+Bei dem o.g. Inverter 1121 handelt es sich also um einen Inverter_HM_OneToOne
+
+```
+TX 15 72615582 78563411 80 0C00 62E832BD 0000 00000000 0000 8B6F B7    RealTimeRunData_Reality 0x0C
+RX 95 72615582 72615582 01 0001 0106 012F 031C 0002 D4A3 0D14 08EB 2C  UsartNrf3_Process_DevRunReality()
+                           ^^^^--------------------------------------- DataVer Data version
+                                ^^^^---------------------------------- PVVol PV1 voltage
+                                     ^^^^----------------------------- PVCur PV1 current
+                                          ^^^^------------------------ PVPower PV1 power
+                                               ^^^^------------------- HistoryEnergyH PV1 Historical cumulative power generation 
+                                                    ^^^^-------------- HistoryEnergyL
+                                                         ^^^^--------- DailyEnergy
+                                                              ^^^^---- GridVol AC voltage
+RX 95 72615582 72615582 82 1386 02F8 0001 0022 03E8 00B9 1594 9000 18  
+                           ^^^^--------------------------------------- Freque AC frequency
+                                ^^^^---------------------------------- GridActivePower AC active power
+                                     ^^^^----------------------------- GridReactivePower Reactive power
+                                          ^^^^------------------------ GridCurrent AC current
+                                               ^^^^------------------- PowerFactor Power factor
+                                                    ^^^^-------------- Temper temperature
+                                                         ^^^^--------- DataAarnNub 
+```
+
+//If the total is greater than 20, store the alarms in the alarm pool first
+if(RealAlarmDataNO + DataAarnNub - WarnSerNub[PortNO] >= 20)
+
+//If the number of alarms for a single micro-inverse is greater than 20, subcontracting processing is required
+if(DataAarnNub - WarnSerNub[PortNO] > 20)
+
+
+#### SimpleCalibrationPara | 0x04
+
+```
+22:53:57.406 > Fetch inverter: 112172615582
+22:53:57.406 > 
+22:53:57.406 >  >>> sendCommand: SimpleCalibrationPara | 0x04 | 4
+22:53:57.412 > 
+22:53:57.412 > sendEsbPacket
+22:53:57.414 > TX 15 72 61 55 82 78 56 34 11 80 04 00 62 E8 3D 65 00 00 00 00 00 00 00 00 76 AC 56 
+22:54:00.457 > RX Period End
+22:54:00.457 > All missing
+22:54:00.457 > Nothing received, resend whole request
+22:54:00.463 > TX 15 72 61 55 82 78 56 34 11 80 04 00 62 E8 3D 65 00 00 00 00 00 00 00 00 76 AC 56 
+22:54:00.517 > Interrupt received |  > RX OK: 95 72 61 55 82 72 61 55 82 81 00 01 03 E9 03 EE 03 EB FF EC 65 9D 11 
+22:54:03.509 > RX Period End
+22:54:03.509 > Success
+```
+
+
+Auch die Funktion UsartNrf3_Process_DevInform_Calibration() ist nicht im Source Code enthalten.
+Es bleibt also auch die SimpleCalibrationPara Antwort zu interpretieren.
+```
+TX 15 72615582 78563411 80 0400 62E83D65 0000 00000000 0000 76AC 56    SimpleCalibrationPara | 0x04
+RX 95 72615582 72615582 81 0001 03E9 03EE 03EB FFEC 659D 11            UsartNrf3_Process_DevInform_Calibration()
+                           ^^^^--------------------------------------- 
+                                ^^^^---------------------------------- 
+                                     ^^^^----------------------------- 
+                                          ^^^^------------------------ 
+                                               ^^^^------------------- 
+```
+
+
 
 ### Welche Parameter Setzen PARASET_ALL (0x52) Kommandos gibt es 
 
