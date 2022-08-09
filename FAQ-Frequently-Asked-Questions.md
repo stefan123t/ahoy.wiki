@@ -35,6 +35,7 @@
     - [Welche Software Funktionen sind geplant](#welche-software-funktionen-sind-geplant)
   - [Konfiguration](#konfiguration)
     - [Eintragen der Seriennummer](#eintragen-der-seriennummer)
+    - [S/N eintragen, muss das "ULL" stehen bleiben (im Source) ?](#sn-eintragen-muss-das-ull-stehen-bleiben-im-source-)
     - [Wieviele Wechselrichter unterstützt die Software](#wieviele-wechselrichter-unterstützt-die-software)
     - [Warum antwortet der Wechselrichter nicht](#warum-antwortet-der-wechselrichter-nicht)
   - [Protokoll](#protokoll)
@@ -87,22 +88,25 @@
 
 ## Allgemeines
 
+Herzlich wilkommen zu den aktuellen Faqs, die aktuell noch in der Entwicklung sind und einen kleinen Überblick über das Projekt geben sollen 
 
-Vielleicht könnt Ihr Bitte mal so die letzten Beiträge durchgehen und 
-einiges als FAQs mit aufnehmen in der Hoffnung, das es nicht täglich neu 
-gefragt wird ?
+Vielleicht könnt Ihr Bitte mal so die letzten Beiträge durchgehen und einiges als FAQs mit aufnehmen in der Hoffnung, dass es nicht täglich neu gefragt wird ?
 
-Das könnte vielleicht auch jemand machen, der aktuell nicht mit 
-entwickelt, aber sich gut mit github auskennt ?
-Vielleicht auch 1 Dokument für alle Sourcen zusammen - denn einiges wäre
-ja Allgemeingültig ?
+Das könnte vielleicht auch jemand machen, der aktuell nicht mit entwickelt, aber sich gut mit github auskennt ?
+Vielleicht auch 1 Dokument für alle Sourcen zusammen - denn einiges wäre ja Allgemeingültig ?
+
+Bitte im entsprechenden Forums Beitrag Hilfe anbieten bzw. weitere Entwicklung hierzu diskutieren.
 
 ### Welche Modelle werden unterstützt
 
 Tabelle der Hersteller & Modelle
 
-Alles was mit nRF24L01+ Modulen per 2.4GHz und ESB (Enhanced Shock Burst) von Nordic Semiconductors erreicht werden kann.
+Alles Wechselrichter die mit nRF24L01+ Modulen per 2.4GHz und ESB (Enhanced Shock Burst) von Nordic Semiconductors erreicht werden kann.
 
+Aktuell unterstützte Modelle:
+- ESP8266
+- Arduino Nano (schon lange nicht mehr aktualisiert)
+- Raspberry Pi
 
 ### Welche Geräte / Funktionen werden nicht unterstützt
 
@@ -111,7 +115,6 @@ Alles was mit nRF24L01+ Modulen per 2.4GHz und ESB (Enhanced Shock Burst) von No
 Nein HMT und HMS verwenden ein anderes Funkmodul und können daher (vorerst) auch nicht unterstützt werden.
 Ob die beiden Modelle auch die selben Kommandos verwenden ist bisher unbekannt. 
 
-Bitte im entsprechenden Forums Beitrag Hilfe anbieten bzw. weitere Entwicklung hierzu diskutieren.
 
 * Wird DTU-Pro-S auch unterstützt ?
 
@@ -139,7 +142,12 @@ Sie wird also ebenfalls auf absehbare Zeit nicht unterstützt.
 
 ### Welche Entfernung unterstützen die nRF24L01+ Funkmodule
 
-Der Abstand zum HM-600 war nur knapp 2 m, und durch die Holzdecke + Schindeln.
+Es sind scheint unterschiedliche Reichweiten, je nach Gegebenheit, zu geben.
+Ich denke ein erster Richtwert wären Sichtkontakt bis zu 10m
+Leichte Wände wie Holz, Ziegel etc. bis zu 3m
+Alles weiteren Wände eventuell nur 1m
+
+Der Abstand zwischen einem HM-600 war nur knapp 2 m, und durch die Holzdecke + Schindeln.
 
 
 ### Modbus via TCP oder RS485
@@ -271,9 +279,15 @@ https://www.mikrocontroller.net/attachment/552319/Technical-Note-Modbus-implemen
 
 ### Was ist MQTT
 
+Das Protokoll ( Message Queuing Telemetry Transport ) ist ein offenes Netzwerkprotokoll für Machine-to-Machine-Kommunikation (M2M), das die Übertragung von Telemetriedaten in Form von Nachrichten zwischen Geräten ermöglicht, trotz hoher Verzögerungen oder beschränkter Netzwerke.
+Es ermöglich dem Wechselrichter Inforamtionen an einen Dienst zu senden, die dort abgegriffen werden können.
 
 
 ### Welche MQTT Broker / Home Automation Systeme verwendet ihr
+
+- Home Assistant
+- Openhab
+- InfluxDB
 
 ------------------------------------------------------------------------------------------
 
@@ -285,7 +299,10 @@ https://www.mikrocontroller.net/attachment/552319/Technical-Note-Modbus-implemen
 Reicht ein ESP8266 mit 1MB oder muss es unbedingt ein ESP8266 mit 4MB 
 sein ?
 
-...
+- ESP8266 mit 4MB Flash ist empfohlen
+- Raspberry Pi
+- ESP32 mit OpentDTU
+- Arduino Nano (aktuell nicht gepflegt, daher u.a. kein Active PowerLimit)
 
 ### Welche Hardware gibt es und welche Software läuft darauf 
 
@@ -302,7 +319,16 @@ sein ?
 
 Muß es ein nrf24L01+ sein oder funktioniert auch ein nrf24L01 (ohne Plus) ?
 
+- nrf24L01+ 
+- DollaTek 2Pcs NRF24L01 + PA + LNA Funk-Transceiver-Modul 2.4G
+
+Nach den bisherigen Erfahrungen muß es ein `+` Modell sein.
+Mit der NRF24 Bibliothek kann man das Modell mit printDetails() ausgeben lassen.
+
 Ich will mir eines bestellen, wo gibt es eine sichere Quelle ?
+
+Die Module die aktuell bei AZDelivery (Amazon) und Makershop (ebay) angeboten werden scheinen i.d.R. zu funktionieren.
+
 
 ### Welchen Mikroprozessor empfehlt ihr ?
 
@@ -316,6 +342,13 @@ Historisch wurde auch der Arduino nano für erste Scans beim Reverse-Engineering
 
 Stabile Stromversorgung ...
 
+Am besten nimmt man ein Netzteil mit mindestens 1A Ausgangsstrom und einem Micro USB Kabel.
+Am besten nimmt man originale Handyladegeräte z.B. von Samsung oder auch vom Raspberry.
+Je besser die Qualität desto stabiler die Spannung und der Strom --> je stabiler der DTU.
+
+Es wird empfohlen einen 10/100uF Elko zwischen +5V und GND des NRF24 Moduls zu löten um den entsprechend
+hohen Strombedarf des Moduls beim Senden besser zu unterstützen. Manchmal wird auch empfohlen einen
+10/100nF Tantalkondensator dazu parallel zu schalten um die Spannung zu glätten.
 
 ------------------------------------------------------------------------------------------
 
@@ -351,6 +384,13 @@ Wo und wie kommt man direkt ohne Entwicklungsumgebung an die .bin ?
 
 Wo liegen die verschiedenen Versionen der .bin´s ?
 
+Den aktuellen Build bekommnt man für den ESP8266 unter: 
+https://nightly.link/lumapu/ahoy/workflows/compile_esp8266/main/esp8266.zip
+
+Dort im Bereich Actions findet man den Download, man muss man sich allerdings bei Github anmelden.
+Ein Release wird aktuell noch nicht gebaut und die BIN Files sind auch im Master Branch mit Vorsicht zu genießen.
+Man sollte ggf. die aktuellsten Commits / Merge Requests kontrollieren bzw. die Issues lesen.
+
 ### Platform IO installieren
 
 
@@ -381,8 +421,11 @@ COM1:
 
 ### Wie kann ich den ESP8266 konfigurieren
 
+Der ESP8266 eröffnet einen eigenen AP (wie zum Beispiel die Fritz!Box) 
+Mit diesem muss man sich verbinden wie mit jedem anderen WLAN, 
+dann kann man auf die Einstellungen zugreifen und seine eigenen Zugangsdateien fürs Wlan eingeben.
 
-http://192.168.178.XXX/setup
+`http://192.168.178.XXX/setup`
 
 
 ### Wo finde ich den original Source Code von Hoymiles
@@ -453,9 +496,30 @@ https://github.com/grindylow/ahoy/pull/107
 
 ### Eintragen der Seriennummer
 
-S/N eintragen, muss das "ULL" stehen bleiben (im Source) ?
-Format 
+Die Seriennummern des/der Wechselrichter findet man auf der Rückseite des WRs bzw. der Module.
+Man sollte sich die Seriennummer notieren oder abfotografieren, da man manchmal 
+nach Installation der Module nicht mehr an diese Information kommt.
+
+### S/N eintragen, muss das "ULL" stehen bleiben (im Source) ?
+
+The datasheet specifies the over-the-air packet format: "Most Significant Byte (MSB) to the left" (cf [datasheet figure 11][3])
+```
+Address := Byte_4, Byte_3, Byte_2, Byte_1, Byte_0
+```
+("LSByte must be unique") so `0x1946107301` results in `19 46 10 73 01` "on the air".
+
+Old-style NRF Libraries take `uint64_t` addresses. 
+In this case, the correct address to pass to the library would be `(uint64_t)0x1946107301ULL`.
+
 Beispiel direkt im Souce als Kommentar z.B.
+
+Format:
+```c
+#define DTU_RADIO_ID            ((uint64_t)0x1234567801ULL)
+#define WR1_RADIO_ID ((uint64_t)0x1946107301ULL) // 0x1946107300ULL = WR1
+#define WR2_RADIO_ID ((uint64_t)0x3944107301ULL) // 0x3944107301ULL = WR2
+```
+
 
 
 ### Wieviele Wechselrichter unterstützt die Software
@@ -468,7 +532,8 @@ nicht)
 
 Antwortet der HM-.... auch ohne angeschlossene PV Module bzw. Nachts ?
 
-
+Nein, für Nachts muss zum testen ein Netzteil für Gleichspannung angeschlossen werden.
+Der Wechselrichter läßt sich nur bei einer Spannung von > 30V über das Funkmodul erreichen.
 
 ------------------------------------------------------------------------------------------
 
